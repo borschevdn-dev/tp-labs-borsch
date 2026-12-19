@@ -57,21 +57,30 @@ Console.WriteLine($"Медианная сумма: {sorted[sorted.Count / 2]}  (
 
 // 5. Сумма покупок каждого покупателя
 sw.Restart();
-var totals = new List<(string Buyer, long Total)>();
 
-foreach (string b in unique)
+var totals = new Dictionary<string, long>();
+
+for (int i = 0; i < buyers.Count; i++)
 {
-    long total = 0;
+    string buyer = buyers[i];
 
-    for (int i = 0; i < buyers.Count; i++)
-    {
-        if (buyers[i] == b)
-            total += amounts[i];
-    }
-
-    totals.Add((b, total));
+    if (totals.ContainsKey(buyer))
+        totals[buyer] += amounts[i];
+    else
+        totals[buyer] = amounts[i];
 }
 
-Console.WriteLine($"Максимум потратил: {totals.MaxBy(t => t.Total).Buyer}  ({sw.ElapsedMilliseconds} мс)");
+string topBuyer = unique[0];
+long maxTotal = totals[topBuyer];
 
+foreach (string buyer in unique)
+{
+    if (totals[buyer] > maxTotal)
+    {
+        maxTotal = totals[buyer];
+        topBuyer = buyer;
+    }
+}
+
+Console.WriteLine($"Максимум потратил: {topBuyer}  ({sw.ElapsedMilliseconds} мс)");
 Console.WriteLine($"ИТОГО: {swTotal.ElapsedMilliseconds} мс");
