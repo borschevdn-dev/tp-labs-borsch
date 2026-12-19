@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="TrigCalculator.App/TrigCalculator.App.csproj" />
+  <Project Path="TrigCalculator.Core/TrigCalculator.Core.csproj" />
+  <Project Path="TrigCalculator.Tests/TrigCalculator.Tests.csproj" />
+</Solution>
