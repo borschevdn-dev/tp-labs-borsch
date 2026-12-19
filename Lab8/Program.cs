@@ -20,10 +20,11 @@ for (int i = 0; i < N; i++)
 // 2. Список уникальных покупателей
 var sw = Stopwatch.StartNew();
 var unique = new List<string>();
+var uniqueSet = new HashSet<string>();
 
 for (int i = 0; i < buyers.Count; i++)
 {
-    if (!unique.Contains(buyers[i]))
+    if (uniqueSet.Add(buyers[i]))
         unique.Add(buyers[i]);
 }
 
